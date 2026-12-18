@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X, LogOut } from "lucide-react"
+import { BrandMark } from "@/components/landing/LandingContent"
 
 interface NavLink {
   href: string
@@ -34,8 +35,10 @@ export function PortalLayout({
       {/* MOBILE TOP BAR (< md) */}
       <header className="md:hidden sticky top-0 z-40 bg-white border-b border-border px-4 py-3 flex items-center justify-between shadow-sm">
         <div>
-          <div className="text-lg font-bold text-primary tracking-tight">eDoc</div>
-          <div className="text-[11px] text-muted-foreground">{portalName}</div>
+          <Link href="/" className="inline-block">
+            <BrandMark />
+          </Link>
+          <div className="text-[11px] text-muted-foreground mt-0.5">{portalName}</div>
         </div>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -94,8 +97,10 @@ export function PortalLayout({
       {/* DESKTOP SIDEBAR (>= md) */}
       <aside className="hidden md:flex w-64 bg-white border-r border-border flex-col shadow-sm shrink-0 h-screen sticky top-0">
         <div className="p-5 border-b border-border">
-          <div className="text-xl font-bold text-primary tracking-tight">eDoc</div>
-          <div className="text-xs text-muted-foreground mt-0.5">{portalName}</div>
+          <Link href="/" className="inline-block">
+            <BrandMark />
+          </Link>
+          <div className="text-xs text-muted-foreground mt-1">{portalName}</div>
         </div>
 
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">

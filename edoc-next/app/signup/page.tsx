@@ -2,168 +2,149 @@
 
 import { useState } from "react"
 import { registerPatient } from "./actions"
-import { m, LazyMotion, domAnimation, useMotionValue, useTransform, useReducedMotion } from "framer-motion"
-import { UserPlus, Plus } from "lucide-react"
+import { UserPlus, ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { AuthBackground, MobileFloatingIcons } from "@/components/auth/AuthBackground"
+import { AuthBackground } from "@/components/auth/AuthBackground"
 import { SubmitButton } from "@/app/login/SubmitButton"
-import styles from "@/app/login/login.module.css"
+import { BrandMark } from "@/components/landing/LandingContent"
 
 export default function SignupPage() {
   const [error, setError] = useState<string | null>(null)
-  const [isShaking, setIsShaking] = useState(false)
-  const shouldReduceMotion = useReducedMotion()
-
-  // Mouse Parallax values
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const shiftX = useTransform(mouseX, [-0.5, 0.5], [-8, 8])
-  const shiftY = useTransform(mouseY, [-0.5, 0.5], [-8, 8])
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (shouldReduceMotion) return
-    const rect = e.currentTarget.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    mouseX.set(x)
-    mouseY.set(y)
-  }
-
-  const containerVariants: any = {
-    hidden: { opacity: 0, y: 24 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut", delay: 0.6, staggerChildren: 0.05 } }
-  }
-  const itemVariants: any = {
-    hidden: { opacity: 0, y: 10 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: "easeOut" } }
-  }
 
   return (
-    <LazyMotion features={domAnimation}>
-      <div className={`flex flex-col md:flex-row min-h-[100dvh] md:min-h-screen ${styles.gradientBg} relative overflow-x-hidden`} onMouseMove={handleMouseMove}>
-        
-        {/* RIGHT PANEL DECORATIVE SHAPES */}
-        <m.div style={{ x: shiftX, y: shiftY }} className="absolute inset-0 pointer-events-none z-0 right-panel-bg hidden md:block">
-          <m.div animate={shouldReduceMotion ? {} : { rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: "linear" }} className="absolute -top-[10%] -right-[5%] w-[400px] h-[400px] bg-teal-500/[0.04] rounded-full blur-[80px]" />
-          <m.div animate={shouldReduceMotion ? {} : { rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }} className="absolute bottom-[10%] right-[15%] w-[300px] h-[300px] bg-[#E8FBF3] rounded-full blur-[60px]" />
-          <div className="absolute top-[20%] right-[8%] text-[#0F766E]/5"><Plus size={32} /></div>
-          <div className="absolute bottom-[15%] right-[25%] text-[#0F766E]/5"><Plus size={24} /></div>
-        </m.div>
+    <div className="flex flex-col md:flex-row min-h-[100dvh] md:min-h-screen bg-[#f3f9fd] relative overflow-x-hidden">
+      {/* LEFT PANEL */}
+      <AuthBackground />
 
-        {/* LEFT PANEL */}
-        <AuthBackground />
-        
-        {/* Mobile floating icons (visible < md only) */}
-        <MobileFloatingIcons />
+      {/* RIGHT PANEL / FORM CONTAINER */}
+      <div className="flex-1 flex flex-col min-h-[100dvh] md:min-h-screen w-full relative z-10 overflow-y-auto overflow-x-hidden justify-center items-center p-4 sm:p-6 md:p-10">
+        <div className="w-full max-w-[460px] mb-6 flex items-center justify-between gap-2.5">
+          <Link href="/" aria-label="eDoc Home">
+            <BrandMark />
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1d75dd] transition-colors bg-white px-3 py-1.5 rounded-full border border-slate-200/70 shadow-xs"
+          >
+            <ArrowLeft size={14} />
+            Back Home
+          </Link>
+        </div>
 
-        {/* RIGHT PANEL / MOBILE CONTAINER */}
-        <div className="flex-1 flex flex-col min-h-[100dvh] md:min-h-screen w-full relative z-10 overflow-y-auto overflow-x-hidden">
-          
-          {/* HEADER BRANDING */}
-          <div className="w-full pt-8 px-6 pb-2 md:p-0 md:fixed md:top-10 md:left-10 z-[100] flex justify-start">
-            <m.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, delay: 0.2, ease: "easeOut" }} className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <m.div initial={shouldReduceMotion ? {} : { filter: "drop-shadow(0 0 0 rgba(15,118,110,0))" }} animate={shouldReduceMotion ? {} : { filter: ["drop-shadow(0 0 0 rgba(15,118,110,0))", "drop-shadow(0 0 12px rgba(15,118,110,0.8))", "drop-shadow(0 0 0 rgba(15,118,110,0))"] }} transition={{ duration: 1, delay: 0.5 }} className="text-[#0F766E]">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 4C16 2.89543 15.1046 2 14 2H10C8.89543 2 8 2.89543 8 4V8H4C2.89543 8 2 8.89543 2 10V14C2 15.1046 2.89543 16 4 16H8V20C8 21.1046 8.89543 22 10 22H14C15.1046 22 16 21.1046 16 20V16H20C21.1046 16 22 15.1046 22 14V10C22 8.89543 21.1046 8 20 8H16V4Z" />
-                  </svg>
-                </m.div>
-                <span className="text-[22px] font-bold text-[#1F2937] tracking-tight drop-shadow-sm leading-none">HealthCare<span className="text-[#0F766E]">+</span></span>
-              </div>
-              <span className="text-[11px] font-medium text-[#4B5563] mt-1.5 ml-[36px] tracking-wide">Better Care. Healthier Tomorrow.</span>
-            </m.div>
+        {/* SIGNUP CARD */}
+        <div className="w-full max-w-[460px] bg-white rounded-3xl p-8 sm:p-10 shadow-[0_12px_36px_rgba(15,41,66,0.06)] border border-slate-100">
+          <div className="flex justify-center mb-4">
+            <div className="w-14 h-14 rounded-full bg-[#eef5ff] flex items-center justify-center text-[#1d75dd]">
+              <UserPlus size={26} />
+            </div>
           </div>
 
-          {/* CARD CONTAINER */}
-          <div className="flex-1 flex items-center justify-center p-4 py-8 md:p-6 w-full">
-            <m.div
-              variants={containerVariants} initial="hidden" animate="show"
-              className={`w-full max-w-[460px] bg-white/95 backdrop-blur-[10px] rounded-[24px] p-8 md:p-10 shadow-[0_4px_6px_rgba(0,0,0,0.03),0_12px_24px_rgba(0,0,0,0.06)] border border-white/60 ${isShaking && !shouldReduceMotion ? styles.shake : ""}`}
-              onAnimationEnd={() => setIsShaking(false)}
-            >
-            {/* Avatar badge with pulse */}
-            <m.div variants={itemVariants} className="flex justify-center mb-5">
-              <div className="relative w-16 h-16">
-                <span className="absolute -inset-1.5 rounded-full border-2 border-[#0F766E]/15 animate-[pulseRing_2.5s_ease-in-out_infinite]" />
-                <div className="w-full h-full rounded-full bg-[#E8FBF3] flex items-center justify-center relative z-10">
-                  <UserPlus size={28} className="text-[#0F766E]" />
-                </div>
+          <h1 className="text-center text-2xl font-bold text-[#0f2942] mb-1">Create Account</h1>
+          <p className="text-center text-sm text-slate-500 mb-6">Register as a new patient</p>
+
+          {error && (
+            <div className="mb-5 p-3 text-sm text-red-600 bg-red-50 rounded-xl border border-red-100 text-center font-medium">
+              {error}
+            </div>
+          )}
+
+          <form
+            action={async (formData) => {
+              setError(null)
+              const result = await registerPatient(formData)
+              if (result?.error) {
+                setError(result.error)
+              }
+            }}
+            className="space-y-4"
+          >
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+              <input
+                name="pname"
+                type="text"
+                required
+                placeholder="John Doe"
+                className="w-full px-4 py-2.5 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] placeholder:text-slate-400 outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
+              <input
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                className="w-full px-4 py-2.5 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] placeholder:text-slate-400 outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">NIC Number</label>
+                <input
+                  name="pnic"
+                  type="text"
+                  required
+                  className="w-full px-4 py-2.5 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
+                />
               </div>
-            </m.div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Date of Birth</label>
+                <input
+                  name="pdob"
+                  type="date"
+                  required
+                  className="w-full px-4 py-2.5 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
+                />
+              </div>
+            </div>
 
-            <m.h1 variants={itemVariants} className="text-center text-[26px] font-bold text-[#1F2937] mb-1">Create Account</m.h1>
-            <m.p variants={itemVariants} className="text-center text-sm text-[#6B7280] mb-7">Register as a new patient</m.p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Phone</label>
+                <input
+                  name="ptel"
+                  type="tel"
+                  required
+                  className="w-full px-4 py-2.5 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                <input
+                  name="password"
+                  type="password"
+                  required
+                  className="w-full px-4 py-2.5 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
+                />
+              </div>
+            </div>
 
-            {error && (
-              <m.div variants={itemVariants} className="mb-5 p-3 text-sm text-red-600 bg-red-50 rounded-xl border border-red-100 text-center font-medium animate-[fadeIn_0.25s_ease]">
-                {error}
-              </m.div>
-            )}
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Address</label>
+              <textarea
+                name="paddress"
+                required
+                rows={2}
+                className="w-full px-4 py-2.5 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] outline-none transition-colors focus:border-[#1d75dd] focus:bg-white resize-none"
+              />
+            </div>
 
-            <form
-              action={async (formData) => {
-                setError(null)
-                const result = await registerPatient(formData)
-                if (result?.error) {
-                  setError(result.error)
-                  setIsShaking(true)
-                }
-              }}
-              className="space-y-4"
-            >
-              <m.div variants={itemVariants} className="group">
-                <label className="block text-[13px] font-semibold text-[#374151] mb-1.5 group-focus-within:text-[#0F766E] transition-colors">Full Name</label>
-                <input name="pname" type="text" required placeholder="John Doe" className="w-full px-4 py-3 text-[14px] bg-[#EEF2F9] border-2 border-transparent rounded-xl text-[#1F2937] placeholder:text-[#9CA3AF] outline-none transition-all duration-200 focus:border-[#0F766E] focus:shadow-[0_0_0_3px_rgba(15,118,110,0.12)] focus:-translate-y-[2px] focus:bg-white" />
-              </m.div>
+            <div className="pt-2">
+              <SubmitButton>Sign Up</SubmitButton>
+            </div>
+          </form>
 
-              <m.div variants={itemVariants} className="group">
-                <label className="block text-[13px] font-semibold text-[#374151] mb-1.5 group-focus-within:text-[#0F766E] transition-colors">Email Address</label>
-                <input name="email" type="email" required placeholder="you@example.com" className="w-full px-4 py-3 text-[14px] bg-[#EEF2F9] border-2 border-transparent rounded-xl text-[#1F2937] placeholder:text-[#9CA3AF] outline-none transition-all duration-200 focus:border-[#0F766E] focus:shadow-[0_0_0_3px_rgba(15,118,110,0.12)] focus:-translate-y-[2px] focus:bg-white" />
-              </m.div>
-
-              <m.div variants={itemVariants} className="grid grid-cols-2 gap-4">
-                <div className="group">
-                  <label className="block text-[13px] font-semibold text-[#374151] mb-1.5 group-focus-within:text-[#0F766E] transition-colors">NIC Number</label>
-                  <input name="pnic" type="text" required className="w-full px-4 py-3 text-[14px] bg-[#EEF2F9] border-2 border-transparent rounded-xl text-[#1F2937] outline-none transition-all duration-200 focus:border-[#0F766E] focus:shadow-[0_0_0_3px_rgba(15,118,110,0.12)] focus:-translate-y-[2px] focus:bg-white" />
-                </div>
-                <div className="group">
-                  <label className="block text-[13px] font-semibold text-[#374151] mb-1.5 group-focus-within:text-[#0F766E] transition-colors">Date of Birth</label>
-                  <input name="pdob" type="date" required className="w-full px-4 py-3 text-[14px] bg-[#EEF2F9] border-2 border-transparent rounded-xl text-[#1F2937] outline-none transition-all duration-200 focus:border-[#0F766E] focus:shadow-[0_0_0_3px_rgba(15,118,110,0.12)] focus:-translate-y-[2px] focus:bg-white" />
-                </div>
-              </m.div>
-
-              <m.div variants={itemVariants} className="grid grid-cols-2 gap-4">
-                <div className="group">
-                  <label className="block text-[13px] font-semibold text-[#374151] mb-1.5 group-focus-within:text-[#0F766E] transition-colors">Phone</label>
-                  <input name="ptel" type="tel" required className="w-full px-4 py-3 text-[14px] bg-[#EEF2F9] border-2 border-transparent rounded-xl text-[#1F2937] outline-none transition-all duration-200 focus:border-[#0F766E] focus:shadow-[0_0_0_3px_rgba(15,118,110,0.12)] focus:-translate-y-[2px] focus:bg-white" />
-                </div>
-                <div className="group">
-                  <label className="block text-[13px] font-semibold text-[#374151] mb-1.5 group-focus-within:text-[#0F766E] transition-colors">Password</label>
-                  <input name="password" type="password" required className="w-full px-4 py-3 text-[14px] bg-[#EEF2F9] border-2 border-transparent rounded-xl text-[#1F2937] outline-none transition-all duration-200 focus:border-[#0F766E] focus:shadow-[0_0_0_3px_rgba(15,118,110,0.12)] focus:-translate-y-[2px] focus:bg-white" />
-                </div>
-              </m.div>
-
-              <m.div variants={itemVariants} className="group">
-                <label className="block text-[13px] font-semibold text-[#374151] mb-1.5 group-focus-within:text-[#0F766E] transition-colors">Address</label>
-                <textarea name="paddress" required rows={2} className="w-full px-4 py-3 text-[14px] bg-[#EEF2F9] border-2 border-transparent rounded-xl text-[#1F2937] outline-none transition-all duration-200 focus:border-[#0F766E] focus:shadow-[0_0_0_3px_rgba(15,118,110,0.12)] focus:-translate-y-[2px] focus:bg-white resize-none" />
-              </m.div>
-
-              <m.div variants={itemVariants} className="pt-2">
-                <SubmitButton>Sign Up</SubmitButton>
-              </m.div>
-            </form>
-
-            <m.div variants={itemVariants} className="mt-6 text-center text-sm text-[#6B7280]">
-              Already have an account?{" "}
-              <Link href="/login" className="text-[#0F766E] font-bold relative group inline-block">
-                Login
-                <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#0F766E] transition-all duration-300 group-hover:w-full" />
-              </Link>
-            </m.div>
-          </m.div>
+          <div className="mt-6 text-center text-sm text-slate-500">
+            Already have an account?{" "}
+            <Link href="/login" className="text-[#1d75dd] font-bold hover:underline">
+              Login
+            </Link>
+          </div>
         </div>
       </div>
-      </div>
-    </LazyMotion>
+    </div>
   )
 }

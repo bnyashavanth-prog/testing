@@ -44,15 +44,15 @@ async function PatientDashboardContent({ userId }: { userId: string }) {
   return (
     <div className="space-y-8">
       {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-teal-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-md">
+      <div className="bg-gradient-to-r from-[#dff1e8] via-[#e4f3f3] to-[#d9ecfa] border border-white/80 rounded-3xl p-6 sm:p-8 text-[#0f2942] shadow-[0_12px_36px_rgba(15,41,66,0.05)]">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 text-xs font-semibold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/85 text-[#1d75dd] text-xs font-semibold mb-3 shadow-xs">
             Patient Portal
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Welcome, {patient?.pname || 'Patient'}!
           </h1>
-          <p className="text-teal-100/80 text-sm mt-1.5">
+          <p className="text-slate-600 text-sm mt-1.5">
             Browse qualified doctors, check available consultation hours, and book your appointments online.
           </p>
         </div>
@@ -63,7 +63,7 @@ async function PatientDashboardContent({ userId }: { userId: string }) {
         <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div className="text-sm font-medium text-muted-foreground">My Upcoming Appointments</div>
-            <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center text-teal-700">
+            <div className="w-10 h-10 rounded-full bg-[#eef5ff] flex items-center justify-center text-[#1d75dd]">
               <Calendar size={20} />
             </div>
           </div>
@@ -79,14 +79,14 @@ async function PatientDashboardContent({ userId }: { userId: string }) {
         <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
           <div className="flex items-center justify-between">
             <div className="text-sm font-medium text-muted-foreground">Specialist Doctors Available</div>
-            <div className="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center text-teal-700">
+            <div className="w-10 h-10 rounded-full bg-[#eef5ff] flex items-center justify-center text-[#1d75dd]">
               <Stethoscope size={20} />
             </div>
           </div>
-          <div className="mt-3 text-3xl font-bold text-teal-700">{doctors.length}</div>
+          <div className="mt-3 text-3xl font-bold text-[#1d75dd]">{doctors.length}</div>
           <Link
             href="/patient/doctors"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-700 hover:underline mt-3"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1d75dd] hover:underline mt-3"
           >
             Explore all doctors <ArrowRight size={13} />
           </Link>
@@ -119,14 +119,14 @@ async function PatientDashboardContent({ userId }: { userId: string }) {
               <div>
                 {/* Doctor Avatar & Role */}
                 <div className="flex items-start gap-3.5 mb-4">
-                  <div className="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-700 shrink-0">
+                  <div className="w-12 h-12 rounded-2xl bg-[#eef5ff] border border-blue-100 flex items-center justify-center text-[#1d75dd] shrink-0">
                     <Stethoscope size={22} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="font-bold text-base text-foreground truncate">
                       Dr. {doc.docname}
                     </h3>
-                    <span className="inline-block px-2.5 py-0.5 mt-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200/50">
+                    <span className="inline-block px-2.5 py-0.5 mt-1 rounded-full text-xs font-semibold bg-[#eef5ff] text-[#1d75dd]">
                       {doc.specialty?.sname || "General Practitioner"}
                     </span>
                   </div>
@@ -142,7 +142,7 @@ async function PatientDashboardContent({ userId }: { userId: string }) {
                     <Mail size={14} className="shrink-0 text-slate-400" />
                     <span className="truncate">{doc.user.email}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-teal-700 font-medium pt-1">
+                  <div className="flex items-center gap-2 text-[#1d75dd] font-medium pt-1">
                     <Clock size={14} className="shrink-0" />
                     <span>
                       {doc._count.schedules > 0
@@ -156,7 +156,7 @@ async function PatientDashboardContent({ userId }: { userId: string }) {
               {/* Direct Booking Button */}
               <Link
                 href={`/patient/schedule/${doc.id}`}
-                className="w-full py-2.5 px-4 bg-primary hover:bg-teal-700 text-white text-xs font-semibold rounded-xl text-center transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 px-4 bg-[#1d75dd] hover:bg-[#1662bd] text-white text-xs font-semibold rounded-full text-center transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
               >
                 Book Appointment <ArrowRight size={14} />
               </Link>

@@ -77,40 +77,40 @@
 }
 
 :root {
-  /* Calm Slate Grays for Backgrounds */
-  --background: #f8fafc; /* slate-50 */
-  --foreground: #0f172a; /* slate-900 */
+  /* Soft Icy Sky Background */
+  --background: #f3f9fd;
+  --foreground: #0f2942;
   
   /* Pure White for Cards */
   --card: #ffffff;
-  --card-foreground: #0f172a;
+  --card-foreground: #0f2942;
   
   --popover: #ffffff;
-  --popover-foreground: #0f172a;
+  --popover-foreground: #0f2942;
   
-  /* Calm Teal/Healthcare Blue Primary */
-  --primary: #0f766e; /* teal-600 */
+  /* Medical Blue Primary */
+  --primary: #1d75dd;
   --primary-foreground: #ffffff;
   
   /* Slate Neutral Secondary */
-  --secondary: #e2e8f0; /* slate-200 */
-  --secondary-foreground: #1e293b; /* slate-800 */
+  --secondary: #e2e8f0;
+  --secondary-foreground: #0f2942;
   
   /* Subtle Muted for Text */
-  --muted: #f1f5f9; /* slate-100 */
-  --muted-foreground: #64748b; /* slate-500 */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
   
-  /* Teal Accent for subtle highlights */
-  --accent: #ccfbf1; /* teal-50 */
-  --accent-foreground: #0f766e; /* teal-600 */
+  /* Soft Sky Accent */
+  --accent: #eef5ff;
+  --accent-foreground: #1d75dd;
   
   /* Semantic Errors */
-  --destructive: #ef4444; /* red-500 */
+  --destructive: #ef4444;
   
   /* Borders and Inputs */
-  --border: #e2e8f0; /* slate-200 */
-  --input: #e2e8f0; /* slate-200 */
-  --ring: #0f766e; /* teal-600 */
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #1d75dd;
   
   --radius: 1rem;
 }

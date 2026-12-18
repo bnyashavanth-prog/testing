@@ -34,7 +34,7 @@ export function SubmitButton({ children }: { children: React.ReactNode }) {
       type="submit" 
       onClick={handleClick}
       disabled={pending}
-      className="w-full py-3.5 bg-[#0F766E] text-white rounded-xl font-bold text-base transition-all duration-200 shadow-sm hover:bg-[#0d645e] hover:-translate-y-px hover:shadow-md active:scale-[0.98] disabled:opacity-90 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:active:scale-100 flex items-center justify-center gap-2 relative overflow-hidden"
+      className="w-full py-3.5 bg-[#1d75dd] text-white rounded-full font-bold text-sm transition-all duration-200 shadow-sm hover:bg-[#1662bd] hover:-translate-y-px hover:shadow-md active:scale-[0.98] disabled:opacity-90 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:active:scale-100 flex items-center justify-center gap-2 relative overflow-hidden cursor-pointer"
     >
       {/* Ripples */}
       {ripples.map((ripple) => (

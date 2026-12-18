@@ -1,51 +1,41 @@
 "use client"
 
-import { Stethoscope, Pill, ClipboardList, Activity } from "lucide-react"
+import { Activity } from "lucide-react"
 
 export function AuthBackground() {
   return (
-    <div className="hidden md:flex relative w-[55%] h-screen flex-shrink-0 overflow-hidden bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900 items-center justify-center p-12 text-white">
-      {/* Subtle modern geometric background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(20,184,166,0.25),transparent_50%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(15,118,110,0.3),transparent_50%)] pointer-events-none" />
-
-      {/* Decorative medical icons with lightweight CSS floating */}
-      <div className="absolute top-[12%] left-[10%] text-teal-400/20">
-        <Stethoscope size={64} strokeWidth={1.5} />
-      </div>
-      <div className="absolute top-[20%] right-[15%] text-teal-300/20 rotate-45">
-        <Pill size={48} strokeWidth={1.5} />
-      </div>
-      <div className="absolute bottom-[20%] left-[15%] text-teal-400/20">
-        <ClipboardList size={56} strokeWidth={1.5} />
-      </div>
-      <div className="absolute bottom-[28%] right-[12%] text-teal-300/20">
-        <Activity size={52} strokeWidth={1.5} />
-      </div>
+    <div className="hidden md:flex relative w-[52%] h-screen flex-shrink-0 overflow-hidden bg-gradient-to-br from-[#dff1e8] via-[#e4f3f3] to-[#d9ecfa] items-center justify-center p-12 text-[#0f2942] border-r border-slate-200/60">
+      {/* Lightweight static decorative accents */}
+      <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-emerald-200/35 pointer-events-none" />
+      <div className="absolute -bottom-24 -right-16 w-80 h-80 rounded-full bg-sky-200/45 pointer-events-none" />
 
       {/* Center Welcome Card */}
       <div className="relative z-10 max-w-lg text-left space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-500/10 border border-teal-400/20 text-teal-300 text-xs font-semibold tracking-wide">
-          <Activity size={14} className="text-teal-400" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 border border-slate-200/70 text-[#1d75dd] text-xs font-semibold tracking-wide shadow-xs">
+          <Activity size={14} className="text-emerald-600" />
           Modern Healthcare Platform
         </div>
 
-        <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-white">
-          Streamlined Doctor Appointments.
+        <h2 className="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-[#0f2942]">
+          Book a Doctor Anytime Anywhere.
         </h2>
 
-        <p className="text-teal-100/80 text-base lg:text-lg leading-relaxed">
-          Book consultations with top medical specialists in seconds. Simple, fast, and organized healthcare management for doctors and patients.
+        <p className="text-slate-600 text-base lg:text-lg leading-relaxed">
+          Skip the waiting lines. Discover qualified specialists, pick your consultation schedule, and reserve appointments in seconds.
         </p>
 
-        <div className="grid grid-cols-2 gap-4 pt-4 border-t border-white/10 text-sm">
+        {/* Doctor Preview Card matching BookDoc aesthetic */}
+        <div className="bg-white/90 rounded-2xl p-4 border border-white shadow-[0_12px_32px_rgba(15,41,66,0.06)] flex items-center gap-4">
+          <img
+            src="/images/doctor-hero.png"
+            alt="Specialist doctor"
+            className="w-16 h-16 rounded-xl object-cover object-top bg-[#d9ecfa] shrink-0"
+          />
           <div>
-            <div className="text-2xl font-bold text-white">50+</div>
-            <div className="text-teal-200/70 text-xs mt-0.5">Medical Specialties</div>
-          </div>
-          <div>
-            <div className="text-2xl font-bold text-white">24/7</div>
-            <div className="text-teal-200/70 text-xs mt-0.5">Online Booking Access</div>
+            <div className="text-sm font-bold text-[#0f2942]">Instant Queue Confirmation</div>
+            <div className="text-xs text-slate-500 mt-0.5">
+              24/7 online scheduling for patients, doctors, and clinic admins.
+            </div>
           </div>
         </div>
       </div>

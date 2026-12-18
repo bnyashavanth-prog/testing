@@ -3,9 +3,10 @@
 import { useState } from "react"
 import { SubmitButton } from "./SubmitButton"
 import { loginAction } from "./actions"
-import { User, Eye, EyeOff, Mail, Lock } from "lucide-react"
+import { User, Eye, EyeOff, Mail, Lock, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { AuthBackground } from "@/components/auth/AuthBackground"
+import { BrandMark } from "@/components/landing/LandingContent"
 
 export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
@@ -14,40 +15,36 @@ export default function LoginPage() {
   const [passwordValue, setPasswordValue] = useState("")
 
   return (
-    <div className="flex flex-col md:flex-row min-h-[100dvh] md:min-h-screen bg-slate-50 relative overflow-x-hidden">
+    <div className="flex flex-col md:flex-row min-h-[100dvh] md:min-h-screen bg-[#f3f9fd] relative overflow-x-hidden">
       {/* LEFT PANEL */}
       <AuthBackground />
 
       {/* RIGHT PANEL / FORM CONTAINER */}
       <div className="flex-1 flex flex-col min-h-[100dvh] md:min-h-screen w-full relative z-10 overflow-y-auto overflow-x-hidden justify-center items-center p-4 sm:p-6 md:p-10">
-        
-        {/* HEADER BRANDING */}
-        <div className="w-full max-w-[420px] mb-6 flex items-center gap-2.5">
-          <div className="text-teal-700">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M16 4C16 2.89543 15.1046 2 14 2H10C8.89543 2 8 2.89543 8 4V8H4C2.89543 8 2 8.89543 2 10V14C2 15.1046 2.89543 16 4 16H8V20C8 21.1046 8.89543 22 10 22H14C15.1046 22 16 21.1046 16 20V16H20C21.1046 16 22 15.1046 22 14V10C22 8.89543 21.1046 8 20 8H16V4Z" />
-            </svg>
-          </div>
-          <div>
-            <div className="text-xl font-bold text-slate-800 tracking-tight leading-none">
-              HealthCare<span className="text-teal-700">+</span>
-            </div>
-            <div className="text-[11px] font-medium text-slate-500 mt-0.5">
-              Better Care. Healthier Tomorrow.
-            </div>
-          </div>
+        {/* TOP NAV BACK + BRAND */}
+        <div className="w-full max-w-[420px] mb-6 flex items-center justify-between gap-2.5">
+          <Link href="/" aria-label="eDoc Home">
+            <BrandMark />
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-[#1d75dd] transition-colors bg-white px-3 py-1.5 rounded-full border border-slate-200/70 shadow-xs"
+          >
+            <ArrowLeft size={14} />
+            Back Home
+          </Link>
         </div>
 
         {/* LOGIN CARD */}
-        <div className="w-full max-w-[420px] bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-100">
+        <div className="w-full max-w-[420px] bg-white rounded-3xl p-8 sm:p-10 shadow-[0_12px_36px_rgba(15,41,66,0.06)] border border-slate-100">
           <div className="flex justify-center mb-5">
-            <div className="w-14 h-14 rounded-full bg-teal-50 flex items-center justify-center text-teal-700">
+            <div className="w-14 h-14 rounded-full bg-[#eef5ff] flex items-center justify-center text-[#1d75dd]">
               <User size={26} />
             </div>
           </div>
 
-          <h1 className="text-center text-2xl font-bold text-slate-800 mb-1">Welcome Back</h1>
-          <p className="text-center text-sm text-slate-500 mb-6">Sign in to your account</p>
+          <h1 className="text-center text-2xl font-bold text-[#0f2942] mb-1">Welcome Back</h1>
+          <p className="text-center text-sm text-slate-500 mb-6">Sign in to your eDoc account</p>
 
           {error && (
             <div className="mb-5 p-3 text-sm text-red-600 bg-red-50 rounded-xl border border-red-100 text-center font-medium">
@@ -83,7 +80,7 @@ export default function LoginPage() {
                   autoComplete="email"
                   value={emailValue}
                   onChange={(e) => setEmailValue(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 outline-none transition-colors focus:border-teal-600 focus:bg-white"
+                  className="w-full pl-10 pr-4 py-3 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] placeholder:text-slate-400 outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
                 />
               </div>
             </div>
@@ -106,13 +103,13 @@ export default function LoginPage() {
                   autoComplete="current-password"
                   value={passwordValue}
                   onChange={(e) => setPasswordValue(e.target.value)}
-                  className="w-full pl-10 pr-11 py-3 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 outline-none transition-colors focus:border-teal-600 focus:bg-white"
+                  className="w-full pl-10 pr-11 py-3 text-sm bg-[#f8fbfe] border border-slate-200 rounded-xl text-[#0f2942] placeholder:text-slate-400 outline-none transition-colors focus:border-[#1d75dd] focus:bg-white"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-teal-700 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-[#1d75dd] transition-colors"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -126,7 +123,7 @@ export default function LoginPage() {
 
           <div className="mt-6 text-center text-sm text-slate-500">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-teal-700 font-bold hover:underline">
+            <Link href="/signup" className="text-[#1d75dd] font-bold hover:underline">
               Sign Up
             </Link>
           </div>
