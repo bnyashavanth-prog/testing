@@ -1,18 +1,82 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { SubmitButton } from "./SubmitButton"
 import { loginAction } from "./actions"
-import { User, Eye, EyeOff, Mail, Lock, ArrowLeft } from "lucide-react"
+import { User, Stethoscope, ShieldCheck, Eye, EyeOff, Mail, Lock, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import { AuthBackground } from "@/components/auth/AuthBackground"
 import { BrandMark } from "@/components/landing/LandingContent"
 
+type LoginRole = "patient" | "doctor" | "admin"
+
+const ROLE_CONFIG: Record<
+  LoginRole,
+  {
+    label: string
+    title: string
+    subtitle: string
+    demoEmail: string
+    demoPassword: string
+    icon: typeof User
+  }
+> = {
+  patient: {
+    label: "Patient",
+    title: "Patient Login",
+    subtitle: "Sign in to book appointments & view queues",
+    demoEmail: "patient@edoc.com",
+    demoPassword: "123",
+    icon: User,
+  },
+  doctor: {
+    label: "Doctor",
+    title: "Doctor Login",
+    subtitle: "Sign in to manage sessions & patients",
+    demoEmail: "doctor@edoc.com",
+    demoPassword: "123",
+    icon: Stethoscope,
+  },
+  admin: {
+    label: "Admin",
+    title: "Admin Login",
+    subtitle: "Sign in to manage doctors & clinic records",
+    demoEmail: "admin@edoc.com",
+    demoPassword: "123",
+    icon: ShieldCheck,
+  },
+}
+
 export default function LoginPage() {
+  const [activeRole, setActiveRole] = useState<LoginRole>("patient")
   const [error, setError] = useState<string | null>(null)
   const [showPassword, setShowPassword] = useState(false)
   const [emailValue, setEmailValue] = useState("")
   const [passwordValue, setPasswordValue] = useState("")
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const r = params.get("role")
+    if (r === "patient" || r === "doctor" || r === "admin") {
+      setActiveRole(r)
+    }
+  }, [])
+
+  const currentRole = ROLE_CONFIG[activeRole]
+  const RoleIcon = currentRole.icon
+
+  const handleRoleSwitch = (role: LoginRole) => {
+    setActiveRole(role)
+    setError(null)
+  }
+
+  const fillDemoCredentials = (role: LoginRole) => {
+    const cfg = ROLE_CONFIG[role]
+    setActiveRole(role)
+    setEmailValue(cfg.demoEmail)
+    setPasswordValue(cfg.demoPassword)
+    setError(null)
+  }
 
   return (
     <div className="flex flex-col md:flex-row min-h-[100dvh] md:min-h-screen bg-[#f3f9fd] relative overflow-x-hidden">
@@ -22,7 +86,7 @@ export default function LoginPage() {
       {/* RIGHT PANEL / FORM CONTAINER */}
       <div className="flex-1 flex flex-col min-h-[100dvh] md:min-h-screen w-full relative z-10 overflow-y-auto overflow-x-hidden justify-center items-center p-4 sm:p-6 md:p-10">
         {/* TOP NAV BACK + BRAND */}
-        <div className="w-full max-w-[420px] mb-6 flex items-center justify-between gap-2.5">
+        <div className="w-full max-w-[440px] mb-5 flex items-center justify-between gap-2.5">
           <Link href="/" aria-label="eDoc Home">
             <BrandMark />
           </Link>
@@ -36,18 +100,67 @@ export default function LoginPage() {
         </div>
 
         {/* LOGIN CARD */}
-        <div className="w-full max-w-[420px] bg-white rounded-3xl p-8 sm:p-10 shadow-[0_12px_36px_rgba(15,41,66,0.06)] border border-slate-100">
-          <div className="flex justify-center mb-5">
+        <div className="w-full max-w-[440px] bg-white rounded-3xl p-6 sm:p-9 shadow-[0_12px_36px_rgba(15,41,66,0.06)] border border-slate-100">
+          {/* PATIENT / DOCTOR / ADMIN ROLE TABS */}
+          <div
+            role="tablist"
+            aria-label="Select login portal"
+            className="grid grid-cols-3 gap-1 p-1 rounded-full bg-[#f3f9fd] border border-slate-200/70 mb-6"
+          >
+            {(["patient", "doctor", "admin"] as LoginRole[]).map((roleKey) => {
+              const cfg = ROLE_CONFIG[roleKey]
+              const Icon = cfg.icon
+              const isActive = activeRole === roleKey
+              return (
+                <button
+                  key={roleKey}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleRoleSwitch(roleKey)}
+                  className={`flex items-center justify-center gap-1.5 py-2 px-3 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                    isActive
+                      ? "bg-[#1d75dd] text-white shadow-xs"
+                      : "text-slate-600 hover:text-[#1d75dd]"
+                  }`}
+                >
+                  <Icon size={14} />
+                  <span>{cfg.label}</span>
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="flex justify-center mb-4">
             <div className="w-14 h-14 rounded-full bg-[#eef5ff] flex items-center justify-center text-[#1d75dd]">
-              <User size={26} />
+              <RoleIcon size={26} />
             </div>
           </div>
 
-          <h1 className="text-center text-2xl font-bold text-[#0f2942] mb-1">Welcome Back</h1>
-          <p className="text-center text-sm text-slate-500 mb-6">Sign in to your eDoc account</p>
+          <h1 className="text-center text-2xl font-bold text-[#0f2942] mb-1">
+            {currentRole.title}
+          </h1>
+          <p className="text-center text-xs sm:text-sm text-slate-500 mb-5">
+            {currentRole.subtitle}
+          </p>
+
+          {/* 1-CLICK DEMO FILL FOR ACTIVE PORTAL */}
+          <div className="mb-5 flex items-center justify-between gap-2 bg-[#f3f9fd] border border-slate-200/70 rounded-xl px-3.5 py-2.5">
+            <div className="text-[11px] text-slate-600 truncate">
+              <span className="font-semibold text-[#0f2942]">{currentRole.label} Demo:</span>{" "}
+              {currentRole.demoEmail}
+            </div>
+            <button
+              type="button"
+              onClick={() => fillDemoCredentials(activeRole)}
+              className="shrink-0 text-[11px] font-bold text-[#1d75dd] bg-white hover:bg-[#eef5ff] border border-blue-200/80 px-2.5 py-1 rounded-full transition-colors cursor-pointer"
+            >
+              Auto Fill
+            </button>
+          </div>
 
           {error && (
-            <div className="mb-5 p-3 text-sm text-red-600 bg-red-50 rounded-xl border border-red-100 text-center font-medium">
+            <div className="mb-5 p-3 text-xs sm:text-sm text-red-600 bg-red-50 rounded-xl border border-red-100 text-center font-medium">
               {error}
             </div>
           )}
@@ -76,7 +189,7 @@ export default function LoginPage() {
                   name="email"
                   type="email"
                   required
-                  placeholder="Enter your email"
+                  placeholder={currentRole.demoEmail}
                   autoComplete="email"
                   value={emailValue}
                   onChange={(e) => setEmailValue(e.target.value)}
@@ -117,14 +230,14 @@ export default function LoginPage() {
             </div>
 
             <div className="pt-2">
-              <SubmitButton>Login</SubmitButton>
+              <SubmitButton>Login as {currentRole.label}</SubmitButton>
             </div>
           </form>
 
           <div className="mt-6 text-center text-sm text-slate-500">
-            Don&apos;t have an account?{" "}
+            New patient?{" "}
             <Link href="/signup" className="text-[#1d75dd] font-bold hover:underline">
-              Sign Up
+              Create Patient Account
             </Link>
           </div>
         </div>

@@ -618,18 +618,18 @@ export function LandingContent({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <BrandMark />
           <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-slate-500">
-            <Link href="/login" className="hover:text-[#1d75dd] transition-colors">
-              Sign In
+            <Link href="/login?role=patient" className="hover:text-[#1d75dd] transition-colors">
+              Patient Login
+            </Link>
+            <Link href="/login?role=doctor" className="hover:text-[#1d75dd] transition-colors">
+              Doctor Login
+            </Link>
+            <Link href="/login?role=admin" className="hover:text-[#1d75dd] transition-colors">
+              Admin Login
             </Link>
             <Link href="/signup" className="hover:text-[#1d75dd] transition-colors">
               Patient Sign Up
             </Link>
-            <a href="#departments" className="hover:text-[#1d75dd] transition-colors">
-              Departments
-            </a>
-            <a href="#doctors" className="hover:text-[#1d75dd] transition-colors">
-              Doctors
-            </a>
           </div>
           <p className="text-xs text-slate-400">
             eDoc Doctor Appointment System
